@@ -4,15 +4,18 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Mr MyAGI (Local)</title>
-  <link rel="stylesheet" href="/static/styles.css" />
   <link rel="icon" href="/static/favicon.ico" />
+
+  <!-- App styles -->
+  <link rel="stylesheet" href="/static/styles.css?v=5">
+  <!-- Syntax highlight theme (highlight.js) -->
+  <link rel="stylesheet" href="/static/highlight.css?v=5">
 </head>
 <body>
   <div id="app">
     <aside class="sidebar">
       <h1>Mr MyAGI</h1>
 
-      <!-- Chats sidebar -->
       <h2>Chats</h2>
       <div class="chat-controls">
         <button id="newChat">+ New Chat</button>
@@ -20,24 +23,58 @@
       <ul id="chatList" class="chat-list"></ul>
       <hr/>
 
-      <!-- Controls -->
       <label>Model
         <select id="model"></select>
       </label>
 
-      <label>Temperature
-        <input id="temperature" type="number" step="0.1" min="0" max="2" value="0.2" />
-      </label>
+      <div class="mixer">
+        <div class="mixer-col">
+          <label class="mix-label">Temp</label>
+          <input id="sl_temp" type="range" min="0" max="2" step="0.01" value="0.20" class="vslider">
+          <div class="mix-val"><span id="val_temp">0.20</span></div>
+        </div>
+        <div class="mixer-col">
+          <label class="mix-label">Top-P</label>
+          <input id="sl_topp" type="range" min="0" max="1" step="0.01" value="0.90" class="vslider">
+          <div class="mix-val"><span id="val_topp">0.90</span></div>
+        </div>
+        <div class="mixer-col">
+          <label class="mix-label">Top-K</label>
+          <input id="sl_topk" type="range" min="0" max="200" step="1" value="40" class="vslider">
+          <div class="mix-val"><span id="val_topk">40</span></div>
+        </div>
+        <div class="mixer-col">
+          <label class="mix-label">Repeat</label>
+          <input id="sl_rep" type="range" min="0.8" max="1.5" step="0.01" value="1.10" class="vslider">
+          <div class="mix-val"><span id="val_rep">1.10</span></div>
+        </div>
+        <div class="mixer-col">
+          <label class="mix-label">Max</label>
+          <input id="sl_max" type="range" min="64" max="2048" step="64" value="512" class="vslider">
+          <div class="mix-val"><span id="val_max">512</span></div>
+        </div>
+      </div>
+
+      <div class="presets">
+        <span class="presets-label">Presets</span>
+        <div class="presets-row">
+          <button type="button" id="presetCoding">Coding</button>
+          <button type="button" id="presetQA">Q&A (terse)</button>
+          <button type="button" id="presetCreative">Creative</button>
+        </div>
+      </div>
 
       <label>System Prompt (optional)
         <textarea id="system" rows="6" placeholder="You are a concise, pragmatic assistant..."></textarea>
       </label>
 
       <button id="clear">Clear Chat</button>
+
       <div class="export-row">
-  <button id="exportJson" type="button">Export JSON</button>
-  <button id="exportMd"   type="button">Export Markdown</button>
-</div>
+        <button id="exportJson" type="button">Export JSON</button>
+        <button id="exportMd"   type="button">Export Markdown</button>
+      </div>
+
       <div class="status" id="status">Ready</div>
     </aside>
 
@@ -51,8 +88,10 @@
     </main>
   </div>
 
-  <!-- bump to bust cache -->
-  <script src="/static/app.js?v=14"></script>
+  <!-- Highlight.js (local) -->
+  <script src="/static/highlight.min.js?v=5"></script>
+  <!-- App -->
+  <script src="/static/app.js?v=25"></script>
 </body>
 </html>
 
