@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Ollama Web UI (Local)</title>
+  <title>Mr MyAGI (Local)</title>
   <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="icon" href="/static/favicon.ico" />
 </head>
 <body>
   <div id="app">
     <aside class="sidebar">
-      <h1>Ollama UI</h1>
+      <h1>Mr MyAGI</h1>
 
       <!-- Chats sidebar -->
       <h2>Chats</h2>
@@ -33,6 +34,10 @@
       </label>
 
       <button id="clear">Clear Chat</button>
+      <div class="export-row">
+  <button id="exportJson" type="button">Export JSON</button>
+  <button id="exportMd"   type="button">Export Markdown</button>
+</div>
       <div class="status" id="status">Ready</div>
     </aside>
 
